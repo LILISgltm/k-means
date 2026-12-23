@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="description" content="Portofolio Data Mining: clustering daerah rawan kecelakaan lalu lintas di Jawa Tengah tahun 2025 menggunakan K-Means. Sumber data BPS, Provinsi Jawa Tengah Dalam Angka 2026." />
+  <title>Clustering Daerah Rawan Kecelakaan Jawa Tengah 2025 | Portofolio Data Mining</title>
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preload" href="assets/fonts/switzer-500.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/switzer-600.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="container nav">
+      <a class="brand" href="#beranda" aria-label="Lilis, Portofolio Data Mining">
+        <span class="brand-mark">L</span>
+        <span>Lilis.<small>Portofolio Data Mining</small></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
+        <a href="#tentang">Tentang</a>
+        <a href="#laporan">Laporan</a>
+        <a href="#analisis">Analisis</a>
+        <a href="#klaster">Clustering</a>
+        <a href="#data">Data</a>
+        <a href="#demonstrasi">Proses</a>
+        <a href="#galeri">Galeri</a>
+        <a class="nav-mobile-cta" href="assets/data/LILISS_DataMining_Kecelakaan_Jateng.ipynb" download>Unduh Notebook (.ipynb)</a>
+      </nav>
+      <a class="btn btn-primary btn-sm nav-cta" href="assets/data/LILISS_DataMining_Kecelakaan_Jateng.ipynb" download><span class="btn-ico" aria-hidden="true">↓</span>Unduh Notebook</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Buka navigasi" aria-expanded="false" aria-controls="navLinks">☰</button>
+    </div>
+  </header>
+
+  <nav class="dock" id="dock" aria-label="Navigasi cepat">
+    <a class="dock-logo" href="#beranda" aria-label="Kembali ke beranda">L</a>
+    <span class="dock-sep" aria-hidden="true"></span>
+    <div class="dock-links">
+      <a href="#laporan" data-spy="laporan">Laporan</a>
+      <a href="#analisis" data-spy="analisis">Analisis</a>
+      <a href="#klaster" data-spy="klaster">Clustering</a>
+      <a href="#data" data-spy="data">Data</a>
+      <a href="#demonstrasi" data-spy="demonstrasi">Proses</a>
+      <a href="#galeri" data-spy="galeri">Galeri</a>
+    </div>
+    <a class="dock-cta" href="assets/data/LILISS_DataMining_Kecelakaan_Jateng.ipynb" download><span class="dock-cta-ico" aria-hidden="true">↓</span>Unduh Notebook</a>
+  </nav>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="beranda">
+      <div class="container hero-inner">
+        <p class="hero-kicker">Portofolio Data Mining <span>· Jawa Tengah 2026</span></p>
+        <h1 class="reveal">Membaca risiko kecelakaan dari <span class="hl">data.</span></h1>
+        <p class="hero-lead reveal">Portofolio penelitian Data Mining yang mengelompokkan 35 kabupaten/kota di Jawa Tengah berdasarkan tingkat kecelakaan lalu lintas 2025 menggunakan algoritma K-Means.</p>
+        <div class="hero-actions reveal">
+          <a class="btn btn-primary" href="#laporan"><span class="btn-ico" aria-hidden="true">→</span>Jelajahi Laporan</a>
+          <a class="btn btn-outline" href="#klaster">Lihat Hasil Clustering</a>
+        </div>
+
+        <div class="hero-stage reveal">
+          <aside class="hero-float left" aria-label="Rasio kecelakaan tertinggi">
+            <span>Rasio tertinggi · per 10.000 kendaraan</span>
+            <strong>32,52</strong>
+            <small>Kabupaten Karanganyar</small>
+          </aside>
+          <aside class="hero-float right" aria-label="Total kecelakaan 2025">
+            <span>Total kecelakaan 2025</span>
+            <strong>34.117</strong>
+            <small>35 kabupaten/kota</small>
+          </aside>
+
+          <div class="hero-panel">
+            <div class="visual-top">
+              <span>Top rasio kecelakaan 2025 <em>· per 10.000 kendaraan</em></span>
+              <span class="source-tag">BPS 2026</span>
+            </div>
+            <div class="hero-bars" id="heroBars"></div>
+            <div class="visual-bottom">
+              <span class="visual-caption">Sumber: BPS, Provinsi Jawa Tengah Dalam Angka 2026</span>
+              <span class="visual-tag">K-MEANS · k = 3</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats" aria-label="Angka utama penelitian">
+      <div class="container stats-grid reveal">
+        <div class="stat">
+          <span class="stat-k">Daerah dianalisis</span>
+          <strong>35</strong>
+          <span class="stat-d">29 kabupaten · 6 kota</span>
+        </div>
+        <div class="stat">
+          <span class="stat-k">Kecelakaan 2025</span>
+          <strong>34.117</strong>
+          <span class="stat-d">Total seluruh Jawa Tengah</span>
+        </div>
+        <div class="stat">
+          <span class="stat-k">Meninggal dunia</span>
+          <strong>4.102</strong>
+          <span class="stat-d">Luka berat 74 · luka ringan 41.025</span>
+        </div>
+        <div class="stat">
+          <span class="stat-k">Kendaraan bermotor</span>
+          <strong>22,24 jt</strong>
+          <span class="stat-d">Tahun 2025 · naik 10,6% sejak 2023</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TENTANG -->
+    <section class="section about" id="tentang">
+      <div class="container about-grid">
+        <div class="about-art reveal">
+          <svg class="art-svg" viewBox="0 0 420 430" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <circle cx="108" cy="262" r="78" fill="rgba(255,255,255,.07)" />
+            <circle cx="238" cy="172" r="50" fill="rgba(255,255,255,.09)" />
+            <circle cx="322" cy="292" r="62" fill="rgba(255,255,255,.06)" />
+            <g stroke="rgba(255,255,255,.26)" stroke-width="1" stroke-dasharray="3 6" fill="none">
+              <line x1="108" y1="262" x2="238" y2="172" />
+              <line x1="238" y1="172" x2="322" y2="292" />
+              <line x1="108" y1="262" x2="322" y2="292" />
+            </g>
+            <g fill="rgba(255,255,255,.92)">
+              <circle cx="60" cy="232" r="3.2" /><circle cx="82" cy="214" r="3.2" /><circle cx="104" cy="206" r="3.2" /><circle cx="126" cy="214" r="3.2" /><circle cx="148" cy="230" r="3.2" /><circle cx="154" cy="256" r="3.2" /><circle cx="146" cy="282" r="3.2" /><circle cx="128" cy="300" r="3.2" /><circle cx="102" cy="304" r="3.2" /><circle cx="78" cy="296" r="3.2" /><circle cx="60" cy="274" r="3.2" /><circle cx="74" cy="250" r="3.2" /><circle cx="92" cy="234" r="3.2" /><circle cx="112" cy="224" r="3.2" /><circle cx="132" cy="236" r="3.2" /><circle cx="138" cy="260" r="3.2" /><circle cx="126" cy="276" r="3.2" /><circle cx="106" cy="286" r="3.2" /><circle cx="86" cy="274" r="3.2" />
+              <circle cx="214" cy="182" r="3.2" /><circle cx="228" cy="160" r="3.2" /><circle cx="246" cy="154" r="3.2" /><circle cx="258" cy="168" r="3.2" /><circle cx="256" cy="186" r="3.2" /><circle cx="234" cy="194" r="3.2" />
+              <circle cx="286" cy="280" r="3.2" /><circle cx="300" cy="262" r="3.2" /><circle cx="320" cy="254" r="3.2" /><circle cx="340" cy="260" r="3.2" /><circle cx="356" cy="276" r="3.2" /><circle cx="358" cy="298" r="3.2" /><circle cx="346" cy="316" r="3.2" /><circle cx="326" cy="328" r="3.2" /><circle cx="304" cy="320" r="3.2" /><circle cx="288" cy="302" r="3.2" />
+            </g>
+            <g fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.6">
+              <circle cx="108" cy="262" r="8" /><circle cx="238" cy="172" r="8" /><circle cx="322" cy="292" r="8" />
+            </g>
+          </svg>
+          <span class="art-big">K-MEANS</span>
+          <span class="art-pill">3 fitur · 3 kategori</span>
+          <div class="art-label">
+            <small>01 / Tentang</small>
+            <strong>Clustering daerah rawan kecelakaan lalu lintas di Jawa Tengah.</strong>
+          </div>
+        </div>
+
+        <div class="about-copy reveal">
+          <div class="section-head">
+            <div class="kicker">Tentang penelitian</div>
+            <h2>Berangkat dari data, berakhir pada prioritas.</h2>
+            <p>Kecelakaan lalu lintas tidak tersebar merata. Penelitian ini mencari pola kerawanan antar daerah dengan ukuran yang lebih adil daripada sekadar jumlah mentah.</p>
+          </div>
+          <ul class="check-list">
+            <li><span class="check">01</span><span><b>Latar belakang</b><br>Angka kecelakaan yang tinggi menuntut cara cepat mengidentifikasi daerah prioritas, bukan hanya melihat daerah dengan populasi kendaraan terbesar.</span></li>
+            <li><span class="check">02</span><span><b>Tujuan penelitian</b><br>Mengelompokkan 35 kabupaten/kota ke dalam kategori kerawanan Rendah, Sedang, dan Tinggi menggunakan K-Means, lalu menginterpretasikan profil tiap cluster.</span></li>
+            <li><span class="check">03</span><span><b>Ruang lingkup</b><br>Data agregat kecelakaan lalu lintas 2025 serta kepemilikan kendaraan bermotor 2023–2025 di tingkat kabupaten/kota Provinsi Jawa Tengah.</span></li>
+            <li><span class="check">04</span><span><b>Sumber data</b><br>BPS, <i>Provinsi Jawa Tengah Dalam Angka 2026</i>: Tabel 4.4.4 (kecelakaan 2025) dan Tabel 9.1.2 (kendaraan bermotor 2023–2025).</span></li>
+          </ul>
+          <p class="about-note"><b>Pertanyaan penelitian:</b> bagaimana pola kerawanan kecelakaan antar daerah berubah ketika jumlah kecelakaan dibandingkan dengan jumlah kendaraan dan tingkat fatalitasnya?</p>
+          <div class="hero-actions" style="justify-content:flex-start">
+            <a class="btn btn-primary" href="#laporan"><span class="btn-ico" aria-hidden="true">→</span>Baca Ringkasan Laporan</a>
+            <a class="btn btn-outline" href="#data">Buka Dataset</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAPORAN -->
+    <section class="section report" id="laporan">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">Dokumentasi laporan</div>
+          <h2>Laporan penelitian, tersusun dalam setiap bab.</h2>
+          <p>Ringkasan isi laporan mulai dari konteks, metode, hasil, hingga rekomendasi kebijakan. Setiap bab tertaut ke bagian yang sesuai di halaman ini.</p>
+        </div>
+
+        <div class="chapter-list" id="chapterList">
+          <a class="chapter-row open" href="#tentang" data-preview="assets/img/07-top10-kecelakaan.jpeg">
+            <span class="chapter-no">(01)</span>
+            <div class="chapter-body">
+              <h3>Pendahuluan</h3>
+              <p>Latar belakang, rumusan masalah, tujuan, dan manfaat penelitian tentang kerawanan kecelakaan lalu lintas di 35 kabupaten/kota Jawa Tengah.</p>
+            </div>
+            <span class="chapter-arrow" aria-hidden="true">↗</span>
+            <span class="chapter-preview" aria-hidden="true"><img src="assets/img/07-top10-kecelakaan.jpeg" alt="" loading="lazy" /></span>
+          </a>
+          <a class="chapter-row" href="#demonstrasi" data-preview="assets/img/12-histogram-boxplot.jpeg">
+            <span class="chapter-no">(02)</span>
+            <div class="chapter-body">
+              <h3>Landasan Teori</h3>
+              <p>Clustering, algoritma K-Means, StandardScaler, silhouette score, serta ukuran kerawanan: rasio kecelakaan per 10.000 kendaraan dan fatalitas per 100 kecelakaan.</p>
+            </div>
+            <span class="chapter-arrow" aria-hidden="true">↗</span>
+            <span class="chapter-preview" aria-hidden="true"><img src="assets/img/12-histogram-boxplot.jpeg" alt="" loading="lazy" /></span>
+          </a>
+          <a class="chapter-row" href="#demonstrasi" data-preview="assets/img/02-info-data.jpeg">
+            <span class="chapter-no">(03)</span>
+            <div class="chapter-body">
+              <h3>Metodologi</h3>
+              <p>Dataset BPS 35 daerah × 17 kolom, quality checking, tiga fitur clustering, pemilihan jumlah cluster k = 3, dan alur analisis di Google Colab.</p>
+            </div>
+            <span class="chapter-arrow" aria-hidden="true">↗</span>
+            <span class="chapter-preview" aria-hidden="true"><img src="assets/img/02-info-data.jpeg" alt="" loading="lazy" /></span>
+          </a>
+          <a class="chapter-row" href="#analisis" data-preview="assets/img/19-scatter-cluster.jpeg">
+            <span class="chapter-no">(04)</span>
+            <div class="chapter-body">
+              <h3>Hasil &amp; Pembahasan</h3>
+              <p>19 daerah Rendah, 6 Sedang, dan 10 Tinggi. Karanganyar mencatat rasio tertinggi (32,52), Pekalongan fatalitas tertinggi (26,98), dan sepeda motor mendominasi 88,8% kendaraan.</p>
+            </div>
+            <span class="chapter-arrow" aria-hidden="true">↗</span>
+            <span class="chapter-preview" aria-hidden="true"><img src="assets/img/19-scatter-cluster.jpeg" alt="" loading="lazy" /></span>
+          </a>
+          <a class="chapter-row" href="#kesimpulan" data-preview="assets/img/20-jumlah-kategori.jpeg">
+            <span class="chapter-no">(05)</span>
+            <div class="chapter-body">
+              <h3>Kesimpulan &amp; Saran</h3>
+              <p>Kerawanan tidak cukup diukur dari jumlah mentah. Prioritas kebijakan dibedakan antara daerah dengan volume kecelakaan tinggi dan daerah dengan fatalitas tinggi.</p>
+            </div>
+            <span class="chapter-arrow" aria-hidden="true">↗</span>
+            <span class="chapter-preview" aria-hidden="true"><img src="assets/img/20-jumlah-kategori.jpeg" alt="" loading="lazy" /></span>
+          </a>
+          <a class="chapter-row" href="#galeri" data-preview="assets/img/22-download.jpeg">
+            <span class="chapter-no">Lampiran</span>
+            <div class="chapter-body">
+              <h3>Referensi &amp; Lampiran</h3>
+              <p>BPS Provinsi Jawa Tengah Dalam Angka 2026, dataset CSV, notebook analisis, serta 22 tangkapan layar proses pengolahan data dan clustering.</p>
+            </div>
+            <span class="chapter-arrow" aria-hidden="true">↗</span>
+            <span class="chapter-preview" aria-hidden="true"><img src="assets/img/22-download.jpeg" alt="" loading="lazy" /></span>
+          </a>
+        </div>
+
+        <div class="download-strip reveal">
+          <div>
+            <b>Butuh dokumen pendukung?</b>
+            <p>Dataset CSV, hasil clustering, notebook analisis, dan PDF BPS tersedia untuk diunduh.</p>
+          </div>
+          <div class="strip-actions">
+            <a class="btn btn-white" href="assets/data/LILISS_DataMining_Kecelakaan_Jateng.ipynb" download>Notebook (.ipynb)</a>
+            <a class="btn btn-ghost" href="assets/data/kecelakaan_kendaraan_jateng_2025.csv" download>Dataset (CSV)</a>
+            <a class="btn btn-ghost" href="assets/data/BPS-provinsi-jawa-tengah-dalam-angka-2026.pdf" target="_blank" rel="noopener">PDF BPS</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANALISIS -->
+    <section class="section analysis" id="analisis">
+      <div class="container">
+        <div class="section-head split reveal">
+          <div>
+            <div class="kicker">Hasil analisis</div>
+            <h2>Data yang diolah menjadi informasi.</h2>
+          </div>
+          <p>Semua angka dan grafik di bawah dihitung dari dataset BPS 2025 untuk 35 kabupaten/kota. Rasio kecelakaan memakai kendaraan bermotor 2025 sebagai penyebut.</p>
+        </div>
+
+        <div class="insights">
+          <article class="insight featured reveal">
+            <span class="ins-label">Rasio tertinggi</span>
+            <div class="ins-value">32,52</div>
+            <p><b>Kabupaten Karanganyar</b>: kecelakaan per 10.000 kendaraan, sekaligus jumlah kecelakaan terbanyak (2.132).</p>
+          </article>
+          <article class="insight reveal">
+            <span class="ins-label">Fatalitas tertinggi</span>
+            <div class="ins-value">26,98</div>
+            <p><b>Kabupaten Pekalongan</b>: meninggal per 100 kecelakaan, 58 meninggal dari 215 kecelakaan.</p>
+          </article>
+          <article class="insight reveal">
+            <span class="ins-label">Dominasi sepeda motor</span>
+            <div class="ins-value">88,8%</div>
+            <p><b>19.751.400 unit</b> dari total 22.239.745 kendaraan bermotor Jawa Tengah 2025.</p>
+          </article>
+          <article class="insight reveal">
+            <span class="ins-label">Tren kendaraan</span>
+            <div class="ins-value">+10,6%</div>
+            <p>Dari <b>20,10 juta</b> (2023) menjadi <b>22,24 juta</b> (2025), naik 2,14 juta unit dalam dua tahun.</p>
+          </article>
+        </div>
+
+        <div class="charts-grid">
+          <article class="panel reveal">
+            <h3>Top 10 jumlah kecelakaan</h3>
+            <p class="sub">Jumlah mentah, cenderung besar di daerah dengan populasi kendaraan banyak.</p>
+            <div class="hbar-list" id="countBars"></div>
+            <p class="chart-note"><b>Karanganyar</b> (2.132) dan <b>Kota Semarang</b> (2.050) memimpin, diikuti Sukoharjo, Klaten, dan Sragen.</p>
+          </article>
+
+          <article class="panel reveal">
+            <h3>Top 10 kecelakaan per 10.000 kendaraan</h3>
+            <p class="sub">Ukuran yang lebih adil; urutannya berbeda dari jumlah mentah.</p>
+            <div class="hbar-list" id="rateBars"></div>
+            <p class="chart-note">Kota Semarang tidak masuk 10 besar rasio meski berada di peringkat 2 jumlah mentah, karena populasinya besar. Sebaliknya, <b>Wonogiri</b> dan <b>Sukoharjo</b> naik ke tiga besar.</p>
+          </article>
+
+          <article class="panel reveal">
+            <h3>Proporsi jenis kendaraan 2025</h3>
+            <p class="sub">Komposisi 22.239.745 kendaraan bermotor di Jawa Tengah.</p>
+            <div class="donut-flex">
+              <div class="donut" id="vehicleDonut" role="img" aria-label="Proporsi jenis kendaraan 2025: sepeda motor 88,8 persen, mobil penumpang 7,9 persen, truk 3,2 persen, bus 0,2 persen">
+                <div class="donut-center">
+                  <strong id="donutMain">88,8%</strong>
+                  <span>sepeda motor</span>
+                </div>
+              </div>
+              <div class="legend" id="vehicleLegend"></div>
+            </div>
+            <p class="chart-note">Sepeda motor mendominasi hampir sembilan dari sepuluh kendaraan; bus hanya 0,2% dari total.</p>
+          </article>
+
+          <article class="panel reveal">
+            <h3>Tren total kendaraan 2023–2025</h3>
+            <p class="sub">Total kendaraan bermotor seluruh kabupaten/kota Jawa Tengah (juta unit).</p>
+            <div class="trend-wrap">
+              <svg viewBox="0 0 560 240" role="img" aria-label="Grafik garis tren total kendaraan: 20,10 juta pada 2023, 21,28 juta pada 2024, dan 22,24 juta pada 2025">
+                <text x="64" y="16" font-size="10.5" fill="#5E6A7B" font-weight="500">juta unit</text>
+                <line x1="64" y1="178.1" x2="536" y2="178.1" stroke="#E8EDF4" />
+                <line x1="64" y1="148.5" x2="536" y2="148.5" stroke="#E8EDF4" />
+                <line x1="64" y1="118.9" x2="536" y2="118.9" stroke="#E8EDF4" />
+                <line x1="64" y1="89.3" x2="536" y2="89.3" stroke="#E8EDF4" />
+                <line x1="64" y1="59.6" x2="536" y2="59.6" stroke="#E8EDF4" />
+                <text x="52" y="182" font-size="10.5" fill="#5E6A7B" text-anchor="end">20,0</text>
+                <text x="52" y="152.5" font-size="10.5" fill="#5E6A7B" text-anchor="end">20,5</text>
+                <text x="52" y="122.9" font-size="10.5" fill="#5E6A7B" text-anchor="end">21,0</text>
+                <text x="52" y="93.3" font-size="10.5" fill="#5E6A7B" text-anchor="end">21,5</text>
+                <text x="52" y="63.6" font-size="10.5" fill="#5E6A7B" text-anchor="end">22,0</text>
+                <line x1="64" y1="190" x2="536" y2="190" stroke="#DCE4EF" />
+                <polygon points="80,172.2 280,102.3 480,45.4 480,190 80,190" fill="rgba(18,100,245,.10)" />
+                <polyline class="trend-line" points="80,172.2 280,102.3 480,45.4" fill="none" stroke="#1264F5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="80" cy="172.2" r="5.5" fill="#1264F5" stroke="#fff" stroke-width="2.5" />
+                <circle cx="280" cy="102.3" r="5.5" fill="#1264F5" stroke="#fff" stroke-width="2.5" />
+                <circle cx="480" cy="45.4" r="5.5" fill="#1264F5" stroke="#fff" stroke-width="2.5" />
+                <text x="80" y="158" font-size="12" font-weight="600" fill="#0B1220" text-anchor="middle">20,10 jt</text>
+                <text x="280" y="88" font-size="12" font-weight="600" fill="#0B1220" text-anchor="middle">21,28 jt</text>
+                <text x="480" y="31" font-size="12" font-weight="600" fill="#0B1220" text-anchor="middle">22,24 jt</text>
+                <text x="80" y="216" font-size="11.5" font-weight="500" fill="#5E6A7B" text-anchor="middle">2023</text>
+                <text x="280" y="216" font-size="11.5" font-weight="500" fill="#5E6A7B" text-anchor="middle">2024</text>
+                <text x="480" y="216" font-size="11.5" font-weight="500" fill="#5E6A7B" text-anchor="middle">2025</text>
+              </svg>
+            </div>
+            <p class="chart-note">Naik 5,9% pada 2024 dan 4,5% pada 2025. Lonjakan data kendaraan <b>Klaten</b> dan <b>Sukoharjo</b> pada 2024–2025 ikut memengaruhi tren ini dan dicatat sebagai anomali.</p>
+          </article>
+        </div>
+
+        <div class="two-col">
+          <article class="panel reveal">
+            <h3>Statistik deskriptif</h3>
+            <p class="sub">Ringkasan sebaran variabel utama untuk 35 daerah, tahun 2025.</p>
+            <div class="table-scroll">
+              <table class="stat-table">
+                <thead>
+                  <tr><th>Variabel</th><th>Rata-rata</th><th>Median</th><th>Min</th><th>Maks</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Kecelakaan (unit)</td><td>974,77</td><td>809</td><td>138</td><td>2.132</td></tr>
+                  <tr><td>Rasio per 10.000 kendaraan</td><td>15,55</td><td>14,54</td><td>4,08</td><td>32,52</td></tr>
+                  <tr><td>Meninggal per 100 kecelakaan</td><td>14,13</td><td>13,67</td><td>4,72</td><td>26,98</td></tr>
+                  <tr><td>Persen sepeda motor (%)</td><td>88,81</td><td>89,20</td><td>80,20</td><td>94,00</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="chart-note">Median rasio 14,54 kecelakaan per 10.000 kendaraan; nilai minimum di Kabupaten Pekalongan (4,08) dan maksimum di Kabupaten Karanganyar (32,52).</p>
+          </article>
+
+          <article class="panel reveal">
+            <h3>Korelasi yang perlu dicatat</h3>
+            <p class="sub">Koefisien korelasi Pearson antar variabel numerik 2025.</p>
+            <div class="corr-list">
+              <div class="corr-row"><span class="corr-val pos">+0,98</span><span><b>Kecelakaan ↔ luka ringan</b>: kecelakaan didominasi korban luka ringan.</span></div>
+              <div class="corr-row"><span class="corr-val pos">+0,99</span><span><b>Kendaraan ↔ sepeda motor</b>: populasi kendaraan mengikuti jumlah sepeda motor.</span></div>
+              <div class="corr-row"><span class="corr-val pos">+0,69</span><span><b>Kendaraan ↔ kecelakaan</b>: daerah dengan kendaraan banyak cenderung mencatat kecelakaan lebih banyak.</span></div>
+              <div class="corr-row"><span class="corr-val neg">−0,76</span><span><b>Rasio kecelakaan ↔ fatalitas</b>: daerah dengan rasio tinggi justru memiliki fatalitas lebih rendah.</span></div>
+              <div class="corr-row"><span class="corr-val pos">+0,43</span><span><b>Persen motor ↔ fatalitas</b>: semakin tinggi pangsa sepeda motor, fatalitas cenderung naik.</span></div>
+              <div class="corr-row"><span class="corr-val neg">−0,39</span><span><b>Persen motor ↔ rasio kecelakaan</b>: hubungan negatif moderat dengan frekuensi relatif.</span></div>
+            </div>
+            <p class="chart-note">Korelasi menunjukkan hubungan linear, <b>bukan sebab-akibat</b>. Interpretasi tetap perlu mempertimbangkan konteks wilayah.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLUSTERING -->
+    <section class="section klaster" id="klaster">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">Clustering K-Means</div>
+          <h2>Tiga tingkat kerawanan, satu peta prioritas.</h2>
+          <p>Tiga fitur distandardisasi dengan StandardScaler agar tidak ada yang mendominasi: kecelakaan per 10.000 kendaraan, meninggal per 100 kecelakaan, dan persen sepeda motor. K-Means dijalankan dengan <code>random_state=42</code> dan <code>n_init=10</code>.</p>
+        </div>
+
+        <div class="cluster-grid">
+          <article class="cluster-card rendah reveal">
+            <div class="cluster-head">
+              <span class="cluster-badge">Rendah</span>
+              <span class="cluster-count">19 daerah · 54,3%</span>
+            </div>
+            <h3 class="cluster-name">Rendah</h3>
+            <div class="cluster-metrics">
+              <div class="cm"><span>Rasio / 10rb</span><strong>11,7</strong></div>
+              <div class="cm"><span>Fatalitas / 100</span><strong>17,8</strong></div>
+              <div class="cm"><span>Sepeda motor</span><strong>91,0%</strong></div>
+              <div class="cm"><span>Rata-rata kecelakaan</span><strong>709</strong></div>
+            </div>
+            <p class="cluster-desc">Frekuensi kecelakaan per kendaraan paling rendah, tetapi fatalitas tertinggi saat kecelakaan terjadi.</p>
+            <p class="cluster-list"><b>Anggota cluster</b>Kabupaten Pekalongan, Kota Pekalongan, Kabupaten Kendal, Kabupaten Jepara, Kabupaten Semarang, Kabupaten Tegal, Kabupaten Pemalang, Kabupaten Purbalingga, Kabupaten Cilacap, Kabupaten Blora, Kabupaten Batang, Kabupaten Demak, Kabupaten Wonosobo, Kabupaten Banjarnegara, Kabupaten Brebes, Kabupaten Rembang, Kabupaten Purworejo, Kabupaten Grobogan, Kabupaten Kebumen.</p>
+          </article>
+
+          <article class="cluster-card sedang reveal">
+            <div class="cluster-head">
+              <span class="cluster-badge">Sedang</span>
+              <span class="cluster-count">6 daerah · 17,1%</span>
+            </div>
+            <h3 class="cluster-name">Sedang</h3>
+            <div class="cluster-metrics">
+              <div class="cm"><span>Rasio / 10rb</span><strong>17,1</strong></div>
+              <div class="cm"><span>Fatalitas / 100</span><strong>11,3</strong></div>
+              <div class="cm"><span>Sepeda motor</span><strong>82,7%</strong></div>
+              <div class="cm"><span>Rata-rata kecelakaan</span><strong>977</strong></div>
+            </div>
+            <p class="cluster-desc">Rasio menengah dengan fatalitas terendah; didominasi wilayah perkotaan dan persentase sepeda motor paling kecil.</p>
+            <p class="cluster-list"><b>Anggota cluster</b>Kota Semarang, Kota Salatiga, Kabupaten Magelang, Kota Magelang, Kabupaten Temanggung, Kota Surakarta.</p>
+          </article>
+
+          <article class="cluster-card tinggi reveal">
+            <div class="cluster-head">
+              <span class="cluster-badge">Tinggi</span>
+              <span class="cluster-count">10 daerah · 28,6%</span>
+            </div>
+            <h3 class="cluster-name">Tinggi</h3>
+            <div class="cluster-metrics">
+              <div class="cm"><span>Rasio / 10rb</span><strong>22,0</strong></div>
+              <div class="cm"><span>Fatalitas / 100</span><strong>8,8</strong></div>
+              <div class="cm"><span>Sepeda motor</span><strong>88,2%</strong></div>
+              <div class="cm"><span>Rata-rata kecelakaan</span><strong>1.478</strong></div>
+            </div>
+            <p class="cluster-desc">Frekuensi kecelakaan tertinggi dan rata-rata kecelakaan terbanyak, dengan tingkat fatalitas paling rendah.</p>
+            <p class="cluster-list"><b>Anggota cluster</b>Kota Tegal, Kabupaten Banyumas, Kabupaten Kudus, Kabupaten Pati, Kabupaten Klaten, Kabupaten Boyolali, Kabupaten Sragen, Kabupaten Sukoharjo, Kabupaten Wonogiri, Kabupaten Karanganyar.</p>
+          </article>
+        </div>
+
+        <div class="eval-grid">
+          <article class="panel reveal">
+            <h3>Evaluasi jumlah cluster</h3>
+            <p class="sub">Silhouette score untuk k = 2 sampai 6. Semakin tinggi, semakin terpisah clusternya.</p>
+            <div class="sil-list" id="silList">
+              <div class="sil-row">
+                <span class="sil-k">k = 2 <i>tertinggi</i></span>
+                <div class="sil-track"><div class="sil-fill" data-w="100"></div></div>
+                <span class="sil-val">0,411</span>
+              </div>
+              <div class="sil-row chosen">
+                <span class="sil-k">k = 3 <i>dipilih</i></span>
+                <div class="sil-track"><div class="sil-fill" data-w="94"></div></div>
+                <span class="sil-val">0,387</span>
+              </div>
+              <div class="sil-row">
+                <span class="sil-k">k = 4</span>
+                <div class="sil-track"><div class="sil-fill" data-w="84"></div></div>
+                <span class="sil-val">0,347</span>
+              </div>
+              <div class="sil-row">
+                <span class="sil-k">k = 5</span>
+                <div class="sil-track"><div class="sil-fill" data-w="85"></div></div>
+                <span class="sil-val">0,349</span>
+              </div>
+              <div class="sil-row">
+                <span class="sil-k">k = 6</span>
+                <div class="sil-track"><div class="sil-fill" data-w="68"></div></div>
+                <span class="sil-val">0,278</span>
+              </div>
+            </div>
+            <p class="chart-note">k = 2 memiliki silhouette tertinggi (0,411), tetapi <b>k = 3 dipilih</b> agar tingkat kerawanan dapat dibaca sebagai Rendah, Sedang, dan Tinggi.</p>
+          </article>
+
+          <article class="panel reveal">
+            <h3>Membaca profil tiap cluster</h3>
+            <p class="sub">Rata-rata fitur asli per kategori dan implikasinya.</p>
+            <div class="cluster-reading">
+              <div class="reading rendah">
+                <b>Rendah: jarang, tetapi fatal</b>
+                <p>Rasio 11,7 kecelakaan per 10.000 kendaraan dengan fatalitas 17,8 meninggal per 100 kecelakaan. Kecelakaan relatif jarang, namun sekali terjadi lebih sering berujung fatal.</p>
+              </div>
+              <div class="reading sedang">
+                <b>Sedang: profil wilayah perkotaan</b>
+                <p>Rasio 17,1, fatalitas terendah 11,3, dan persentase sepeda motor paling kecil (82,7%). Enam anggotanya didominasi kota dan kabupaten padat penduduk.</p>
+              </div>
+              <div class="reading tinggi">
+                <b>Tinggi: sering terjadi, lebih banyak luka ringan</b>
+                <p>Rasio 22,0 dengan rata-rata 1.478 kecelakaan per daerah, tetapi fatalitas paling rendah (8,8). Beban utamanya adalah volume kecelakaan, bukan kematian.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <article class="conclusion reveal" id="kesimpulan">
+          <div>
+            <div class="kicker">Kesimpulan</div>
+            <h3>Dari 35 daerah, 10 masuk kategori rawan tinggi.</h3>
+            <div class="conclusion-copy">
+              <p>K-Means membagi 35 kabupaten/kota menjadi <b>19 daerah Rendah, 6 Sedang, dan 10 Tinggi</b>. Kabupaten Karanganyar mencatat rasio kecelakaan tertinggi (32,52 per 10.000 kendaraan) sekaligus jumlah kecelakaan terbanyak, yaitu 2.132 kejadian.</p>
+              <p>Rasio kecelakaan yang tinggi tidak selalu diikuti fatalitas yang tinggi. Hubungan keduanya negatif (−0,76). Kabupaten Pekalongan, Batang, dan Rembang berada di kategori Rendah, tetapi fatalitasnya di atas 23 kematian per 100 kecelakaan.</p>
+              <p>Sepeda motor mencakup 88,8% kendaraan bermotor. Perbaikan keselamatan untuk pengguna sepeda motor akan menyentuh hampir seluruh kejadian, baik di daerah dengan volume kecelakaan tinggi maupun fatalitas tinggi.</p>
+            </div>
+          </div>
+          <aside class="conclusion-side">
+            <div class="conclusion-box">
+              <h4>Prioritas penurunan jumlah kecelakaan</h4>
+              <p>Sepuluh daerah kategori Tinggi, dengan Karanganyar, Wonogiri, Sukoharjo, Sragen, dan Kota Surakarta sebagai rasio tertinggi.</p>
+            </div>
+            <div class="conclusion-box">
+              <h4>Prioritas penurunan fatalitas</h4>
+              <p>Pekalongan (26,98), Batang (25,27), Rembang (23,32), Kendal (21,72), dan Kota Pekalongan (21,01), semuanya berada di kategori Rendah.</p>
+            </div>
+            <div class="conclusion-box">
+              <h4>Catatan data</h4>
+              <p>Lonjakan kendaraan Klaten dan Sukoharjo pada 2024–2025 perlu divalidasi. k = 2 sebenarnya punya silhouette lebih tinggi (0,411) dari k = 3 (0,387), tetapi k = 3 dipilih agar kategori Rendah, Sedang, dan Tinggi lebih mudah dibaca.</p>
+            </div>
+          </aside>
+          <p class="conclusion-note"><b>Catatan teknis:</b> Angka Kota Semarang di PDF BPS tertulis 2.05 dan dikoreksi menjadi 2.050 agar total provinsi cocok; 14 daerah mencatat luka berat 0 yang di BPS ditandai “–”. Analisis memakai data agregat tahunan, sehingga belum menangkap perbedaan risiko di dalam satu daerah.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- DATA -->
+    <section class="section data" id="data">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">Dataset interaktif</div>
+          <h2>35 kabupaten/kota, satu tabel.</h2>
+          <p>Cari, filter, dan urutkan data hasil clustering. Klik judul kolom untuk mengubah urutan; data lengkap 17 kolom tersedia pada tautan unduhan di bawah tabel.</p>
+        </div>
+
+        <div class="data-meta reveal">
+          <div class="meta-card"><span>Total luka berat</span><strong>74</strong></div>
+          <div class="meta-card"><span>Total luka ringan</span><strong>41.025</strong></div>
+          <div class="meta-card"><span>Kerugian materi (ribu Rp)</span><strong>38.589.775.000</strong></div>
+          <div class="meta-card"><span>Total kendaraan 2025</span><strong>22.239.745</strong></div>
+        </div>
+
+        <div class="table-card reveal">
+          <div class="table-controls">
+            <div class="controls-left">
+              <label class="search">
+                <span class="sr-only">Cari kabupaten atau kota</span>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l4.2 4.2" /></svg>
+                <input type="search" id="searchInput" placeholder="Cari kabupaten/kota..." autocomplete="off" />
+              </label>
+              <div role="group" aria-label="Filter kategori" id="kategoriChips" style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="filter-chip active" type="button" data-kategori="Semua" aria-pressed="true">Semua <small>35</small></button>
+                <button class="filter-chip" type="button" data-kategori="Rendah" aria-pressed="false">Rendah <small>19</small></button>
+                <button class="filter-chip" type="button" data-kategori="Sedang" aria-pressed="false">Sedang <small>6</small></button>
+                <button class="filter-chip" type="button" data-kategori="Tinggi" aria-pressed="false">Tinggi <small>10</small></button>
+              </div>
+              <label>
+                <span class="sr-only">Filter jenis daerah</span>
+                <select class="select" id="jenisFilter">
+                  <option value="Semua">Semua jenis</option>
+                  <option value="Kabupaten">Kabupaten</option>
+                  <option value="Kota">Kota</option>
+                </select>
+              </label>
+              <button class="chip-reset" type="button" id="resetTable">Reset</button>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="data-table" id="dataTable">
+              <thead>
+                <tr>
+                  <th scope="col"><button class="sort-btn" type="button" data-key="nama">Kabupaten/Kota <span class="arrow">↕</span></button></th>
+                  <th scope="col"><button class="sort-btn" type="button" data-key="jenis">Jenis <span class="arrow">↕</span></button></th>
+                  <th scope="col" class="num"><button class="sort-btn" type="button" data-key="kecelakaan">Kecelakaan <span class="arrow">↕</span></button></th>
+                  <th scope="col" class="num"><button class="sort-btn" type="button" data-key="meninggal">Meninggal <span class="arrow">↕</span></button></th>
+                  <th scope="col" class="num"><button class="sort-btn" type="button" data-key="kendaraan2025">Kendaraan 2025 <span class="arrow">↕</span></button></th>
+                  <th scope="col" class="num"><button class="sort-btn" type="button" data-key="rate">per 10rb <span class="arrow">↕</span></button></th>
+                  <th scope="col" class="num"><button class="sort-btn" type="button" data-key="fatal">per 100 <span class="arrow">↕</span></button></th>
+                  <th scope="col" class="num"><button class="sort-btn" type="button" data-key="pmotor">% Motor <span class="arrow">↕</span></button></th>
+                  <th scope="col"><button class="sort-btn sorted" type="button" data-key="kategori">Kategori <span class="arrow">↑</span></button></th>
+                </tr>
+              </thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="table-foot">
+            <span id="rowCount">Menampilkan <strong>35</strong> dari 35 daerah</span>
+            <div class="foot-links">
+              <a href="assets/data/kecelakaan_kendaraan_jateng_2025.csv" download>Dataset asli (17 kolom)</a>
+              <a href="assets/data/hasil_cluster_kecelakaan_jateng_2025.csv" download>Hasil clustering (CSV)</a>
+            </div>
+          </div>
+        </div>
+        <p class="data-note">Catatan: 14 daerah mencatat luka berat 0 (BPS menandai “–”). Nilai kerugian mengikuti kolom asli <code>kerugian_ribu_rp</code>. Tabel utama menampilkan sembilan kolom analisis; seluruh 17 kolom tersedia pada dataset asli.</p>
+      </div>
+    </section>
+
+    <!-- DEMONSTRASI -->
+    <section class="section demo" id="demonstrasi">
+      <div class="container">
+        <div class="section-head split reveal">
+          <div>
+            <div class="kicker">Demonstrasi penelitian</div>
+            <h2>Memperlihatkan proses, <span class="dim">bukan hanya hasil akhir.</span></h2>
+          </div>
+          <p>Alur dijalankan di Google Colab menggunakan pandas, seaborn, matplotlib, dan scikit-learn. Setiap tahap terdokumentasi dalam notebook dan galeri di halaman ini.</p>
+        </div>
+
+        <div class="demo-shell reveal">
+          <div class="demo-tabs" role="tablist" aria-label="Tahap demonstrasi">
+            <button class="demo-tab is-active" type="button" role="tab" id="demoTab1" aria-selected="true" aria-controls="demoPanel" tabindex="0" data-tab="0">
+              <span class="demo-tab-num">01</span>
+              <span class="demo-tab-copy"><b>Pengumpulan Data</b><small>Unggah CSV 35 × 17 di Colab</small></span>
+            </button>
+            <button class="demo-tab" type="button" role="tab" id="demoTab2" aria-selected="false" aria-controls="demoPanel" tabindex="-1" data-tab="1">
+              <span class="demo-tab-num">02</span>
+              <span class="demo-tab-copy"><b>Quality Checking</b><small>Duplikat, nilai kosong, total provinsi</small></span>
+            </button>
+            <button class="demo-tab" type="button" role="tab" id="demoTab3" aria-selected="false" aria-controls="demoPanel" tabindex="-1" data-tab="2">
+              <span class="demo-tab-num">03</span>
+              <span class="demo-tab-copy"><b>Rekayasa Fitur &amp; EDA</b><small>Tiga fitur rasio dan eksplorasi</small></span>
+            </button>
+            <button class="demo-tab" type="button" role="tab" id="demoTab4" aria-selected="false" aria-controls="demoPanel" tabindex="-1" data-tab="3">
+              <span class="demo-tab-num">04</span>
+              <span class="demo-tab-copy"><b>Clustering &amp; Evaluasi</b><small>StandardScaler, K-Means, silhouette</small></span>
+            </button>
+          </div>
+
+          <div class="demo-stage" id="demoPanel" role="tabpanel" aria-labelledby="demoTab1" tabindex="0">
+            <figure class="demo-shot" id="demoShot">
+              <img id="demoImg" src="assets/img/01-upload-data.jpeg" alt="Tangkapan layar unggah dataset di Google Colab" loading="lazy" />
+              <figcaption class="demo-tag" id="demoTag">Google Colab · 35 baris × 17 kolom</figcaption>
+            </figure>
+            <aside class="demo-side">
+              <div class="demo-card">
+                <span class="demo-step" id="demoStep">Tahap 01 · Pengumpulan Data</span>
+                <h3 id="demoTitle">Pengumpulan Data</h3>
+                <p id="demoDesc">Mengunggah <code>kecelakaan_kendaraan_jateng_2025.csv</code> ke Google Colab. Dataset berisi 35 baris dan 17 kolom; pemisah kolom dideteksi otomatis dan nama kolom dirapikan.</p>
+                <button class="link-arrow" type="button" id="demoGalleryLink" data-group="data">Lihat dokumentasi tahap ini <span aria-hidden="true">→</span></button>
+              </div>
+              <div class="demo-side-metrics">
+                <div class="dm"><strong>35</strong><span>baris data · 17 kolom</span></div>
+                <div class="dm"><strong>0</strong><span>baris duplikat</span></div>
+                <div class="dm"><strong>0</strong><span>nilai kosong</span></div>
+                <div class="dm"><strong>14</strong><span>daerah dengan luka berat 0</span></div>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <div class="note-grid">
+          <div class="note reveal"><b>Koreksi data:</b> Kota Semarang tertulis “2.05” kecelakaan di PDF BPS; selisih dengan total provinsi tepat 1.845, sehingga dikoreksi menjadi 2.050. Setelah koreksi, total 34.117 kecelakaan, 4.102 meninggal, 74 luka berat, dan 41.025 luka ringan cocok dengan angka provinsi.</div>
+          <div class="note reveal"><b>Catatan anomali:</b> Jumlah kendaraan Klaten dan Sukoharjo melonjak tajam pada 2024–2025 (Klaten 663.563 → 940.745; Sukoharjo 381.455 → 667.119). Lonjakan ini perlu dicatat sebagai keterbatasan data.</div>
+        </div>
+
+        <div class="tools reveal">
+          <span class="label">Library &amp; tools</span>
+          <span class="tool">Python</span>
+          <span class="tool">pandas</span>
+          <span class="tool">NumPy</span>
+          <span class="tool">Matplotlib</span>
+          <span class="tool">Seaborn</span>
+          <span class="tool">scikit-learn</span>
+          <span class="tool">Google Colab</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERI -->
+    <section class="section gallery" id="galeri">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">Dokumentasi proses</div>
+          <h2>Potongan perjalanan penelitian.</h2>
+          <p>22 tangkapan layar dari notebook, dikelompokkan menjadi empat tahap. Setiap tahap dijelaskan singkat cara kerjanya, lalu gambar di bawahnya menunjukkan hasil di Google Colab. Klik gambar untuk memperbesar.</p>
+        </div>
+
+        <div class="gallery-filters reveal" role="group" aria-label="Filter tahap dokumentasi">
+          <button class="filter-chip active" type="button" data-gallery="all" aria-pressed="true">Semua <small>22</small></button>
+          <button class="filter-chip" type="button" data-gallery="data" aria-pressed="false">Data &amp; quality <small>6</small></button>
+          <button class="filter-chip" type="button" data-gallery="viz" aria-pressed="false">Eksplorasi &amp; visual <small>10</small></button>
+          <button class="filter-chip" type="button" data-gallery="cluster" aria-pressed="false">Clustering <small>6</small></button>
+        </div>
+
+        <div class="doc-flow" id="galleryGrid">
+          <section class="doc-step reveal" data-doc-group="data">
+            <div class="doc-step-head">
+              <span class="doc-no">Tahap 01</span>
+              <div class="doc-step-copy">
+                <h3>Memuat data dan memeriksa struktur tabel</h3>
+                <p>Berkas <code>kecelakaan_kendaraan_jateng_2025.csv</code> diunggah ke Google Colab, lalu dibaca dengan <code>pandas.read_csv(..., sep=None, engine='python')</code> agar pemisah kolom dikenali otomatis. <code>df.info()</code> dipakai untuk memastikan ada 35 baris dan 17 kolom tanpa nilai kosong, sedangkan <code>df.head()</code> menunjukkan contoh isi tabel sebelum diolah lebih lanjut.</p>
+              </div>
+            </div>
+            <div class="doc-grid">
+              <button class="shot" type="button" data-src="assets/img/01-upload-data.jpeg" data-caption="Memuat dataset kecelakaan_kendaraan_jateng_2025.csv (35 baris × 17 kolom) di Google Colab.">
+                <span class="shot-media"><img src="assets/img/01-upload-data.jpeg" alt="Tangkapan layar unggah dataset di Google Colab" loading="lazy" /></span>
+                <span class="shot-cap"><b>01 · Memuat data</b>Upload CSV dan pembacaan awal di Google Colab</span>
+              </button>
+              <button class="shot" type="button" data-src="assets/img/02-info-data.jpeg" data-caption="df.info(): 35 baris, 17 kolom, tanpa nilai kosong; tipe data int64, float64, dan object.">
+                <span class="shot-media"><img src="assets/img/02-info-data.jpeg" alt="Tangkapan layar df.info menunjukkan 35 baris dan 17 kolom" loading="lazy" /></span>
+                <span class="shot-cap"><b>02 · Struktur</b>df.info(): 35 baris, 17 kolom, tanpa nilai kosong</span>
+              </button>
+              <button class="shot" type="button" data-src="assets/img/03-head-data.jpeg" data-caption="df.head(): lima baris pertama dataset kecelakaan dan kendaraan bermotor Jawa Tengah.">
+                <span class="shot-media"><img src="assets/img/03-head-data.jpeg" alt="Tangkapan layar df.head lima baris pertama dataset" loading="lazy" /></span>
+                <span class="shot-cap"><b>03 · Isi tabel</b>df.head(): lima baris pertama dataset</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="doc-step reveal" data-doc-group="data">
+            <div class="doc-step-head">
+              <span class="doc-no">Tahap 02</span>
+              <div class="doc-step-copy">
+                <h3>Quality checking dan pencocokan dengan angka provinsi</h3>
+                <p>Pemeriksaan awal mencakup jumlah kabupaten/kota (29 kabupaten dan 6 kota), nilai kosong, baris duplikat, angka negatif, dan nilai nol. <code>df.tail()</code> dan <code>duplicated()</code> memastikan tidak ada baris ganda; tidak ada nilai kosong maupun angka negatif, dan nilai nol hanya muncul pada luka berat di 14 daerah.</p>
+                <p>Total kecelakaan, meninggal, luka berat, dan luka ringan lalu dicocokkan dengan angka provinsi di PDF BPS. Angka Kota Semarang yang tertulis 2.05 dikoreksi menjadi 2.050, sehingga total 34.117 kecelakaan, 4.102 meninggal, 74 luka berat, dan 41.025 luka ringan sama dengan PDF.</p>
+              </div>
+            </div>
+            <div class="doc-grid">
+              <button class="shot" type="button" data-src="assets/img/04-kualitas-jenis.jpeg" data-caption="Pemeriksaan jumlah kabupaten (29) dan kota (6), lalu pengecekan nilai kosong pada seluruh kolom.">
+                <span class="shot-media"><img src="assets/img/04-kualitas-jenis.jpeg" alt="Tangkapan layar distribusi jenis daerah dan pengecekan nilai kosong" loading="lazy" /></span>
+                <span class="shot-cap"><b>04 · Jenis daerah</b>29 kabupaten, 6 kota, 0 nilai kosong</span>
+              </button>
+              <button class="shot" type="button" data-src="assets/img/05-duplikat.jpeg" data-caption="df.tail() dan pengecekan duplikat: 0 baris duplikat dan 0 nama daerah duplikat.">
+                <span class="shot-media"><img src="assets/img/05-duplikat.jpeg" alt="Tangkapan layar df.tail dan hasil pengecekan duplikat" loading="lazy" /></span>
+                <span class="shot-cap"><b>05 · Duplikat</b>df.tail() dan pengecekan baris ganda</span>
+              </button>
+              <button class="shot" type="button" data-src="assets/img/06-konsistensi.jpeg" data-caption="Nilai negatif dan nol: 14 daerah luka berat 0; total 34.117 kecelakaan, 4.102 meninggal, 74 luka berat, 41.025 luka ringan cocok dengan PDF BPS.">
+                <span class="shot-media"><img src="assets/img/06-konsistensi.jpeg" alt="Tangkapan layar pengecekan nilai negatif nol dan konsistensi total provinsi" loading="lazy" /></span>
+                <span class="shot-cap"><b>06 · Konsistensi</b>Nilai nol dan total provinsi dibanding PDF BPS</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="doc-step reveal" data-doc-group="viz">
+            <div class="doc-step-head">
+              <span class="doc-no">Tahap 03</span>
+              <div class="doc-step-copy">
+                <h3>Eksplorasi data dan visualisasi</h3>
+                <p>Kolom rasio dicek ulang dengan rumus kecelakaan ÷ kendaraan × 10.000, lalu <code>describe()</code> merangkum rata-rata, median, nilai minimum, dan maksimum variabel numerik. Setelah itu dibuat grafik top 10 jumlah kecelakaan, top 10 rasio per 10.000 kendaraan, tren kendaraan 2023–2025, komposisi jenis kendaraan, histogram dan boxplot, perbandingan kabupaten vs kota, scatter kendaraan–kecelakaan, serta heatmap korelasi.</p>
+                <p>Tahap ini dipakai untuk melihat apakah jumlah kecelakaan mentah sejalan dengan rasio per kendaraan. Ternyata tidak selalu: Kota Semarang besar dalam jumlah mentah, tetapi tidak masuk 10 besar rasio.</p>
+              </div>
+            </div>
+            <div class="doc-grid">
+              <button class="shot" type="button" data-src="assets/img/07-top10-kecelakaan.jpeg" data-caption="Top 10 kabupaten/kota berdasarkan jumlah kecelakaan 2025: Karanganyar 2.132 dan Kota Semarang 2.050 di urutan teratas.">
+                <span class="shot-media"><img src="assets/img/07-top10-kecelakaan.jpeg" alt="Bar chart top 10 jumlah kecelakaan 2025" loading="lazy" /></span>
+                <span class="shot-cap"><b>07 · Jumlah mentah</b>Top 10 kabupaten/kota berdasarkan jumlah kecelakaan</span>
+              </button>
+              <button class="shot" type="button" data-src="assets/img/08-rasio-kolom.jpeg" data-caption="Verifikasi hitungan kolom rasio: kecelakaan_2025 / kendaraan_2025 × 10.000 sesuai dengan kolom kecelakaan_per_10rb_kendaraan.">
+                <span class="shot-media"><img src="assets/img/08-rasio-kolom.jpeg" alt="Tangkapan layar verifikasi kolom rasio kecelakaan" loading="lazy" /></span>
+                <span class="shot-cap"><b>08 · Cek rumus</b>Verifikasi kolom rasio per 10.000 kendaraan</span>
+              </button>
+              <button class="shot" type="button" data-src="assets/img/09-top10-rasio.jpeg" data-caption="Top 10 kecelakaan per 10.000 kendaraan: Karanganyar 32,52; Wonogiri 28,21; Sukoharjo 26,26; Sragen 24,31; Kota Surakarta 23,00.">
+                <span class="shot-media"><img src="assets/img/09-top10-rasio.jpeg" alt="Bar chart top 10 kecelakaan per 10.000 kendaraan" loading="lazy" /></span>
+                <span class="shot-cap"><b>09 · Rasio</b>Top 10 kecelakaan per 10.000 kendaraan</span>
+              </button>
+              <button class="shot" type="button" data-src="assets/img/10-tren-kendaraan.jpeg" data-caption="Tren total kendaraan bermotor Jawa Tengah 2023–2025: 20,10 juta → 21,28 juta → 22,24 juta unit.">
+                <span class="shot-media"><img src="assets/img/10-tren-kendaraan.jpeg" alt="Line chart tren total kendaraan bermotor 2023 sampai 2025" loading="lazy" /></span>
+                <span class="shot-cap"><b>10 · Tren</b>Total kendaraan bermotor 2023–2025</span>
+              </button>
+              <button class="shot" type="button" data-src="assets/img/11-proporsi-kendaraan.jpeg" data-caption="Proporsi jenis kendaraan 2025: sepeda motor 88,8%, mobil penumpang 7,9%, truk 3,2%, bus 0,2%.">
+                <span class="shot-media"><img src="assets/img/11-proporsi-kendaraan.jpeg" alt="Pie chart proporsi jenis kendaraan 2025" loading="lazy" /></span>
+                <span class="shot-cap"><b>11 · Komposisi</b>Proporsi jenis kendaraan 2025</span>
+              </button>
+              <button class="shot" type="button" data-src="assets/img/12-histogram-boxplot.jpeg" data-caption="Histogram dan boxplot rasio kecelakaan per 10.000 kendaraan; terlihat sebaran dan satu pencilan di atas 30.">
+                <span class="shot-media"><img src="assets/img/12-histogram-boxplot.jpeg" alt="Histogram dan boxplot rasio kecelakaan per 10.000 kendaraan" loading="lazy" /></span>
+                <span class="shot-cap"><b>12 · Sebaran</b>Histogram dan boxplot rasio kecelakaan</span>
+              </button>
+              <button class="shot" type="button" data-src="assets/img/13-boxplot-kabkota.jpeg" data-caption="Boxplot perbandingan rasio kecelakaan kabupaten vs kota; sebaran keduanya mirip dengan pencilan di kelompok kabupaten.">
+                <span class="shot-media"><img src="assets/img/13-boxplot-kabkota.jpeg" alt="Boxplot perbandingan kabupaten dan kota" loading="lazy" /></span>
+                <span class="shot-cap"><b>13 · Kabupaten vs kota</b>Perbandingan rasio kecelakaan</span>
+              </button>
+              <button class="shot" type="button" data-src="assets/img/14-scatter-kendaraan.jpeg" data-caption="Scatter plot jumlah kendaraan vs jumlah kecelakaan, diwarnai menurut jenis daerah. Kota Semarang menjadi pencilan populasi kendaraan.">
+                <span class="shot-media"><img src="assets/img/14-scatter-kendaraan.jpeg" alt="Scatter plot jumlah kendaraan vs jumlah kecelakaan" loading="lazy" /></span>
+                <span class="shot-cap"><b>14 · Kendaraan vs kecelakaan</b>Scatter plot dengan warna jenis daerah</span>
+              </button>
+              <button class="shot" type="button" data-src="assets/img/15-heatmap.jpeg" data-caption="Heatmap korelasi variabel numerik 2025: kecelakaan–luka ringan 0,98; kendaraan–sepeda motor 0,99; rasio–fatalitas −0,76.">
+                <span class="shot-media"><img src="assets/img/15-heatmap.jpeg" alt="Heatmap korelasi antar variabel numerik 2025" loading="lazy" /></span>
+                <span class="shot-cap"><b>15 · Korelasi</b>Heatmap korelasi antar variabel numerik</span>
+              </button>
+              <button class="shot" type="button" data-src="assets/img/16-statistik-deskriptif.jpeg" data-caption="Statistik deskriptif variabel numerik: rata-rata, median, kuartil, minimum, dan maksimum.">
+                <span class="shot-media"><img src="assets/img/16-statistik-deskriptif.jpeg" alt="Tabel statistik deskriptif variabel numerik" loading="lazy" /></span>
+                <span class="shot-cap"><b>16 · Deskriptif</b>Statistik deskriptif variabel numerik</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="doc-step reveal" data-doc-group="cluster">
+            <div class="doc-step-head">
+              <span class="doc-no">Tahap 04</span>
+              <div class="doc-step-copy">
+                <h3>Clustering K-Means, evaluasi, dan ekspor hasil</h3>
+                <p>Tiga fitur (kecelakaan per 10.000 kendaraan, meninggal per 100 kecelakaan, dan persen sepeda motor) distandardisasi dengan StandardScaler. K-Means dijalankan untuk k = 2 sampai 6, lalu silhouette score dibandingkan; k = 3 dipilih agar kategori Rendah, Sedang, dan Tinggi bisa dibaca.</p>
+                <p>Label diurutkan dari rata-rata rasio tiap cluster, hasilnya divisualisasikan sebagai scatter plot dan diagram jumlah daerah, lalu tabel akhir disimpan ke <code>hasil_cluster_kecelakaan_jateng_2025.csv</code>.</p>
+              </div>
+            </div>
+            <div class="doc-grid">
+              <button class="shot" type="button" data-src="assets/img/17-ringkasan-clustering.jpeg" data-caption="Ringkasan angka utama 2025 dan inisialisasi tiga fitur clustering dengan StandardScaler.">
+                <span class="shot-media"><img src="assets/img/17-ringkasan-clustering.jpeg" alt="Tangkapan layar ringkasan angka dan inisialisasi clustering" loading="lazy" /></span>
+                <span class="shot-cap"><b>17 · Persiapan</b>Ringkasan angka dan fitur clustering</span>
+              </button>
+              <button class="shot" type="button" data-src="assets/img/18-silhouette-cluster.jpeg" data-caption="Perbandingan silhouette score k = 2 sampai 6 dan tabel rata-rata fitur per kategori cluster.">
+                <span class="shot-media"><img src="assets/img/18-silhouette-cluster.jpeg" alt="Tangkapan layar silhouette score dan tabel rata-rata cluster" loading="lazy" /></span>
+                <span class="shot-cap"><b>18 · Evaluasi</b>Silhouette score dan profil rata-rata cluster</span>
+              </button>
+              <button class="shot" type="button" data-src="assets/img/19-scatter-cluster.jpeg" data-caption="Visualisasi hasil clustering: sumbu x rasio kecelakaan per 10.000 kendaraan, sumbu y meninggal per 100 kecelakaan.">
+                <span class="shot-media"><img src="assets/img/19-scatter-cluster.jpeg" alt="Scatter plot hasil clustering K-Means" loading="lazy" /></span>
+                <span class="shot-cap"><b>19 · Scatter cluster</b>Posisi tiap daerah pada dua fitur utama</span>
+              </button>
+              <button class="shot" type="button" data-src="assets/img/20-jumlah-kategori.jpeg" data-caption="Jumlah daerah per kategori: Rendah 19, Sedang 6, Tinggi 10.">
+                <span class="shot-media"><img src="assets/img/20-jumlah-kategori.jpeg" alt="Bar chart jumlah daerah per kategori cluster" loading="lazy" /></span>
+                <span class="shot-cap"><b>20 · Jumlah daerah</b>Rendah 19, Sedang 6, Tinggi 10</span>
+              </button>
+              <button class="shot" type="button" data-src="assets/img/21-hasil-clustering.jpeg" data-caption="Tabel hasil clustering yang diurutkan berdasarkan kategori dan rasio kecelakaan; sepuluh baris pertama adalah kategori Rendah.">
+                <span class="shot-media"><img src="assets/img/21-hasil-clustering.jpeg" alt="Tabel hasil clustering sepuluh baris teratas" loading="lazy" /></span>
+                <span class="shot-cap"><b>21 · Tabel hasil</b>Hasil clustering diurutkan per kategori</span>
+              </button>
+              <button class="shot" type="button" data-src="assets/img/22-download.jpeg" data-caption="Menyimpan tabel hasil clustering ke hasil_cluster_kecelakaan_jateng_2025.csv dan mengunduhnya dari Google Colab.">
+                <span class="shot-media"><img src="assets/img/22-download.jpeg" alt="Tangkapan layar kode ekspor hasil clustering ke CSV" loading="lazy" /></span>
+                <span class="shot-cap"><b>22 · Ekspor</b>Simpan hasil clustering ke CSV</span>
+              </button>
+            </div>
+          </section>
+
+          <p class="gallery-empty" id="galleryEmpty" hidden>Tidak ada dokumentasi untuk filter ini.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAK -->
+    <section class="section contact" id="kontak">
+      <div class="container contact-box reveal">
+        <div class="kicker">Penutup</div>
+        <h2>Terima kasih telah menjelajahi <span class="hl">penelitian ini.</span></h2>
+        <p>Penelitian ini adalah studi Data Mining untuk memetakan daerah rawan kecelakaan lalu lintas di Jawa Tengah tahun 2025. Seluruh angka, visual, dan dokumentasi proses tersedia di halaman ini.</p>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="assets/data/LILISS_DataMining_Kecelakaan_Jateng.ipynb" download><span class="btn-ico" aria-hidden="true">↓</span>Unduh Notebook (.ipynb)</a>
+          <a class="btn btn-outline" href="#analisis">Jelajahi Analisis</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <a class="brand" href="#beranda" aria-label="Lilis, Portofolio Data Mining">
+          <span class="brand-mark">L</span>
+          <span>Lilis.<small>Portofolio Data Mining</small></span>
+        </a>
+        <p>© 2026 Lilis · Portofolio Data Mining. Sumber data: BPS, <i>Provinsi Jawa Tengah Dalam Angka 2026</i> (Tabel 4.4.4 &amp; 9.1.2).</p>
+      </div>
+      <div class="footer-links">
+        <a href="#beranda">Beranda</a>
+        <a href="#laporan">Laporan</a>
+        <a href="#analisis">Analisis</a>
+        <a href="#klaster">Clustering</a>
+        <a href="#data">Data</a>
+        <a href="#galeri">Galeri</a>
+        <a href="#kontak">Penutup</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau dokumentasi" hidden>
+    <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Tutup pratinjau">✕</button>
+    <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Dokumentasi sebelumnya">‹</button>
+    <img id="lbImg" src="" alt="" />
+    <p class="lightbox-cap" id="lbCap"></p>
+    <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Dokumentasi berikutnya">›</button>
+  </div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
